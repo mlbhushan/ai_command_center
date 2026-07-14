@@ -1,0 +1,268 @@
+/* ============================================================
+   Frest theme tokens: lifted from the PixInvent Frest template
+   (Bootstrap 5 base, IBM Plex Sans, primary #5A8DEE)
+   ============================================================ */
+:root {
+  /* Brand / semantic palette */
+  --f-primary: #5a8dee;
+  --f-primary-rgb: 90, 141, 238;
+  --f-secondary: #69809a;
+  --f-success: #39da8a;
+  --f-success-rgb: 57, 218, 138;
+  --f-danger: #ff5b5c;
+  --f-danger-rgb: 255, 91, 92;
+  --f-warning: #fdac41;
+  --f-warning-rgb: 253, 172, 65;
+  --f-info: #00cfdd;
+  --f-info-rgb: 0, 207, 221;
+  --f-dark: #495563;
+
+  /* OpsFlo brand accent (kept for logo identity) */
+  --of-green: #1f9e6a;
+  --of-teal: #4cc9a0;
+
+  /* Neutrals / surfaces */
+  --f-body-bg: #f3f4f4;
+  --f-card-bg: #ffffff;
+  --f-heading: #4b4b4b;
+  --f-body-color: #6e6b7b;
+  --f-muted: #a5a3ae;
+  --f-border: #e9ecef;
+  --f-border-strong: #dfe3e7;
+  --f-input-bg: #ffffff;
+
+  /* Light tints (Frest "light-{color}" backgrounds ~= 12% alpha) */
+  --f-primary-light: rgba(90, 141, 238, 0.12);
+  --f-success-light: rgba(57, 218, 138, 0.12);
+  --f-danger-light: rgba(255, 91, 92, 0.12);
+  --f-warning-light: rgba(253, 172, 65, 0.12);
+  --f-info-light: rgba(0, 207, 221, 0.12);
+  --f-secondary-light: rgba(105, 128, 154, 0.12);
+
+  /* Radius / elevation / typography */
+  --f-radius: 0.25rem;
+  --f-radius-lg: 0.5rem;
+  --f-radius-pill: 50rem;
+  --f-shadow: 0 2px 14px rgba(38, 60, 85, 0.16);
+  --f-shadow-sm: 0 1px 6px rgba(38, 60, 85, 0.1);
+  --f-shadow-lg: 0 5px 25px rgba(38, 60, 85, 0.22);
+  --f-font: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, 'Helvetica Neue', sans-serif;
+
+  --f-fs-xs: 0.75rem;
+  --f-fs-sm: 0.8125rem;
+  --f-fs-base: 0.875rem;
+  --f-fs-md: 0.9375rem;
+  --f-fs-lg: 1.0625rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--f-font);
+  font-size: var(--f-fs-base);
+  color: var(--f-body-color);
+  background: var(--f-body-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--f-heading);
+  font-weight: 600;
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cfd3d8;
+  border-radius: 50rem;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- Frest button primitives ---------- */
+.f-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid transparent;
+  border-radius: var(--f-radius);
+  font-size: var(--f-fs-base);
+  font-weight: 500;
+  padding: 0.5rem 1.1rem;
+  line-height: 1.4;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.f-btn i {
+  font-size: 1.05rem;
+}
+.f-btn-sm {
+  padding: 0.34rem 0.75rem;
+  font-size: var(--f-fs-sm);
+}
+.f-btn-primary {
+  background: var(--f-primary);
+  color: #fff;
+  box-shadow: 0 2px 4px rgba(var(--f-primary-rgb), 0.4);
+}
+.f-btn-primary:hover {
+  background: #4880ec;
+  box-shadow: 0 4px 10px rgba(var(--f-primary-rgb), 0.5);
+}
+.f-btn-light {
+  background: #fff;
+  color: var(--f-body-color);
+  border-color: var(--f-border-strong);
+}
+.f-btn-light:hover {
+  background: #f8f9fb;
+}
+.f-btn-outline-primary {
+  background: transparent;
+  color: var(--f-primary);
+  border-color: var(--f-primary);
+}
+.f-btn-outline-primary:hover {
+  background: var(--f-primary);
+  color: #fff;
+}
+.f-btn-success {
+  background: var(--f-success);
+  color: #fff;
+}
+.f-btn-relief-primary {
+  background: var(--f-primary);
+  color: #fff;
+}
+
+/* ---------- Badges / pills ---------- */
+.f-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: var(--f-fs-xs);
+  font-weight: 500;
+  padding: 0.28em 0.6em;
+  border-radius: var(--f-radius);
+  line-height: 1;
+}
+.f-badge-pill {
+  border-radius: var(--f-radius-pill);
+}
+.f-badge-light-primary {
+  background: var(--f-primary-light);
+  color: var(--f-primary);
+}
+.f-badge-light-success {
+  background: var(--f-success-light);
+  color: #22b473;
+}
+.f-badge-light-danger {
+  background: var(--f-danger-light);
+  color: var(--f-danger);
+}
+.f-badge-light-warning {
+  background: var(--f-warning-light);
+  color: #e79319;
+}
+.f-badge-light-info {
+  background: var(--f-info-light);
+  color: #00b5c2;
+}
+.f-badge-light-secondary {
+  background: var(--f-secondary-light);
+  color: var(--f-secondary);
+}
+
+/* ---------- Cards ---------- */
+.f-card {
+  background: var(--f-card-bg);
+  border-radius: var(--f-radius-lg);
+  box-shadow: var(--f-shadow);
+  border: 0;
+}
+
+/* ---------- Form controls ---------- */
+.f-label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--f-muted);
+  margin-bottom: 0.3rem;
+  display: block;
+}
+.f-select,
+.f-input {
+  width: 100%;
+  border: 1px solid var(--f-border-strong);
+  border-radius: var(--f-radius);
+  background: var(--f-input-bg);
+  color: var(--f-body-color);
+  font-size: var(--f-fs-base);
+  padding: 0.42rem 0.75rem;
+  appearance: none;
+}
+.f-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236e6b7b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+  padding-right: 1.8rem;
+}
+.f-select:focus,
+.f-input:focus {
+  outline: none;
+  border-color: var(--f-primary);
+  box-shadow: 0 0 0 2px rgba(var(--f-primary-rgb), 0.15);
+}
+
+/* ---------- Utility ---------- */
+.f-scroll {
+  overflow-y: auto;
+}
+.text-danger {
+  color: var(--f-danger);
+}
+.text-success {
+  color: #22b473;
+}
+.text-muted {
+  color: var(--f-muted);
+}
+
+@keyframes f-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.f-spin {
+  animation: f-spin 0.8s linear infinite;
+  display: inline-flex;
+}
